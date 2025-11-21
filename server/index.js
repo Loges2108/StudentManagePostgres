@@ -4,6 +4,7 @@ require("dotenv").config();
 const  sequelize  = require("./config/db");
 const studentRoutes = require("./routes/Student");
 const EducationRoutes = require("./routes/Education");
+const CityRoutes = require("./routes/City");
 const app = express();
 
 app.use(cors()); 
@@ -13,7 +14,7 @@ app.use(express.urlencoded({ extended: true }));
 
 
 app.use("/students", studentRoutes);
-app.use('/education', EducationRoutes)
+app.use('/education', EducationRoutes);
 
 // health check
 app.get("/", (req, res) => res.json({ status: "ok" }));
